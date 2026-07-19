@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Microbiology Comprehensive Quiz</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        .arabic-text {
+            font-family: 'Amiri', serif;
+            direction: rtl;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+        .option-btn.selected-correct {
+            background-color: #dcfce7;
+            border-color: #22c55e;
+            color: #166534;
+        }
+        .option-btn.selected-wrong {
+            background-color: #fee2e2;
+            border-color: #ef4444;
+            color: #991b1b;
+        }
+    </style>
+</head>
+<body class="min-h-screen py-10 px-4 text-slate-800">
+
+    <!-- Arabic Header Section -->
+    <div class="max-w-4xl mx-auto text-center mb-10 space-y-3">
+        <h2 class="arabic-text text-4xl font-bold text-teal-800 leading-relaxed">
+            عَلَّمَ الْإِنسَانَ مَا لَمْ يَعْلَمُ
+        </h2>
+        <div class="flex justify-center space-x-6 space-x-reverse text-teal-700 font-bold text-xl arabic-text">
+            <span>بصمة خير</span>
+            <span>|</span>
+            <span>بصمة طبيب</span>
+        </div>
+        <p class="arabic-text text-2xl text-slate-600">
+            وَأَن لَّيْسَ لِلْإِنسَانِ إِلَّا مَا سَعَى وَأَنَّ سَعْيَهُ، سَوْفَ يُرَى
+        </p>
+        <h1 class="text-3xl font-black text-slate-800 pt-6 uppercase tracking-wide">Medical Microbiology Mastery</h1>
+        <p class="text-slate-500 font-medium">50-Question Comprehensive Exam</p>
+    </div>
+
+    <!-- Quiz Container -->
+    <div id="quiz-app" class="max-w-3xl mx-auto glass-panel p-6 md:p-10 rounded-2xl relative">
+        <!-- Progress Bar -->
+        <div class="w-full bg-slate-200 rounded-full h-3 mb-8 overflow-hidden">
+            <div id="progress-bar" class="bg-teal-600 h-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+
+        <!-- Question View -->
+        <div id="question-view">
+            <p id="question-tracker" class="text-teal-600 font-bold text-sm tracking-widest uppercase mb-4"></p>
+            <h3 id="question-text" class="text-xl md:text-2xl font-bold text-slate-800 mb-8 leading-relaxed"></h3>
+            
+            <div id="options-container" class="flex flex-col gap-3">
+                <!-- Options injected via JS -->
+            </div>
+
+            <div class="mt-8 flex justify-end">
+                <button id="next-btn" class="bg-teal-700 text-white px-8 py-3 rounded-lg font-bold hover:bg-teal-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                    Next Question
+                </button>
+            </div>
+        </div>
+
+        <!-- Results View -->
+        <div id="results-view" class="hidden text-center py-8">
+            <h2 class="text-3xl font-bold text-slate-800 mb-2">Quiz Completed</h2>
+            <p class="text-slate-500 mb-8">Here is how you performed:</p>
+            <div class="text-7xl font-black text-teal-600 mb-6" id="final-score">0/50</div>
+            <p id="feedback-text" class="text-xl font-medium text-slate-700 mb-8"></p>
+            <button onclick="location.reload()" class="bg-slate-800 text-white px-8 py-3 rounded-lg font-bold hover:bg-slate-700 transition-colors">
+                Retake Exam
+            </button>
+        </div>
+    </div>
+
+    <!-- Arabic Footer -->
+    <div class="max-w-4xl mx-auto text-center mt-12 pb-8">
+        <p class="arabic-text text-xl text-teal-800 font-medium">اللَّهُمَّ صَلَّ وَسَلَّمْ وَبَارِك عَلى نَبِيِّنَا مُحَمَّد</p>
+    </div>
+
+    <script>
+        const quizData = [
+            // LECTURE 1
+            { q: "What is the primary definition of Medical Microbiology?", a: ["Study of all microbes in the environment", "Study of microscopic organisms that cause human disease", "Study of plant diseases", "Study of antibiotics"], correct: 1 },
+            { q: "According to Koch's postulates, what is the second step after finding the microbe in all sick hosts?", a: ["Inoculate a healthy host", "Isolate the microbe in pure culture", "Re-isolate the microbe", "Treat with antibiotics"], correct: 1 },
+            { q: "Which of the following is considered one of the 'Top Infectious Killers' globally according to WHO data?", a: ["Chickenpox", "Tuberculosis", "Lyme disease", "Tetanus"], correct: 1 },
+            { q: "In Jordan, which of the following is specifically identified as an endemic vector-borne disease?", a: ["Malaria", "Cutaneous Leishmaniasis", "Dengue Fever", "Yellow Fever"], correct: 1 },
+            { q: "Which cell type represents the 'Third Line' of defense and creates antibodies (Immunoglobulins)?", a: ["Macrophages", "Neutrophils", "B-cells", "T-cells"], correct: 2 },
+            { q: "What specific immune cells does the HIV virus attack and slowly destroy over 10-15 years?", a: ["B-cells", "Macrophages", "T-cells", "Red Blood Cells"], correct: 2 },
+            { q: "Which of the following describes 'Opportunistic Pathogens'?", a: ["Always cause disease regardless of immunity", "Never cause disease", "Harmful only when the host's immunity is low", "Only infect animals"], correct: 2 },
+            { q: "Which of the following describes a Gram-Positive bacterium?", a: ["Thin peptidoglycan, stains pink", "Thick peptidoglycan, stains purple", "Lacks a cell wall", "Has an LPS outer layer"], correct: 1 },
+            { q: "In the Gram stain procedure, what is the function of Iodine?", a: ["Primary stain", "Decolorizer", "Mordant to fix the crystal violet", "Counterstain"], correct: 2 },
+            { q: "Treponema pallidum is a spiral-shaped bacterium that causes which sexually transmitted disease?", a: ["Gonorrhea", "Syphilis", "Chlamydia", "HIV"], correct: 1 },
+            { q: "Candida albicans is a dimorphic fungus. What causes it to transform from a harmless yeast into a pathogenic mold inside the body?", a: ["A drop in body temperature", "A decrease in host immunity", "Exposure to sunlight", "Eating sugary foods"], correct: 1 },
+            { q: "What component in the fungal cell membrane is the equivalent of human cholesterol and is targeted by antifungal drugs?", a: ["Chitin", "Ergosterol", "Peptidoglycan", "Cellulose"], correct: 1 },
+            { q: "Which protozoan is responsible for Amoebic Dysentery and moves using pseudopods?", a: ["Giardia", "Plasmodium", "Entamoeba histolytica", "Schistosoma"], correct: 2 },
+            { q: "Which vector transmits Plasmodium, the causative agent of Malaria?", a: ["Ticks", "Anopheles mosquito", "Fleas", "Tsetse fly"], correct: 1 },
+            { q: "Viruses are considered acellular. What is their 'durable state' outside a host cell called?", a: ["Endospore", "Cyst", "Virion", "Trophozoite"], correct: 2 },
+            
+            // LECTURE 2
+            { q: "Which feature is found in Prokaryotes but NOT in Eukaryotes?", a: ["Nucleus with double membrane", "80S Ribosomes", "Peptidoglycan cell wall", "Mitochondria"], correct: 2 },
+            { q: "What bacterial structure functions as an 'invisibility cloak', inhibiting phagocytosis by neutrophils and macrophages?", a: ["Flagella", "Pili", "Capsule", "Endospore"], correct: 2 },
+            { q: "Which outer envelope layer is unique to Gram-Negative bacteria and acts as an Endotoxin?", a: ["Thick Peptidoglycan", "Teichoic acid", "Lipopolysaccharide (LPS)", "Mycolic acid"], correct: 2 },
+            { q: "What is the primary function of Bacterial Flagella?", a: ["Attachment to host cells", "Transferring plasmids", "Motility and Chemotaxis", "Preventing phagocytosis"], correct: 2 },
+            { q: "Proteus mirabilis is known to cause UTIs and kidney stones. What unique motility pattern does it exhibit on agar?", a: ["Gliding", "Swarming", "Twitching", "Floating"], correct: 1 },
+            { q: "What is the function of the 'Sex Pilus' in bacteria?", a: ["Movement", "Transfer of plasmids (genetic exchange)", "Attaching to host bladder cells", "Evading the immune system"], correct: 1 },
+            { q: "Endotoxins are primarily released when:", a: ["Gram-positive bacteria secrete them actively", "Gram-negative bacteria undergo lysis", "Fungi undergo reproduction", "Viruses attach to a host"], correct: 1 },
+            { q: "Plasmids are extrachromosomal DNA. What crucial genes do they frequently encode?", a: ["Antibiotic Resistance Genes (AMR)", "Ribosomal RNA", "Peptidoglycan synthesis enzymes", "Mitochondrial DNA"], correct: 0 },
+            { q: "Which of the following genera is known to produce highly resistant Endospores?", a: ["Staphylococcus", "Escherichia", "Clostridium", "Neisseria"], correct: 2 },
+            { q: "To destroy bacterial spores, what specific temperature must an autoclave reach?", a: ["100°C", "121°C", "55°C", "80°C"], correct: 1 },
+            { q: "In Jordan, what is the leading Gram-Positive encapsulated pathogen causing Community-Acquired Pneumonia?", a: ["Escherichia coli", "Streptococcus pneumoniae", "Klebsiella pneumoniae", "Acinetobacter baumannii"], correct: 1 },
+            { q: "In Jordan, which encapsulated Gram-Negative pathogen is noted for causing liver abscesses via hypervirulent strains?", a: ["Klebsiella pneumoniae", "Staphylococcus aureus", "Haemophilus influenzae", "Neisseria meningitidis"], correct: 0 },
+            { q: "Which special stain uses Malachite green and Safranin to identify Clostridium or Bacillus?", a: ["Gram Stain", "Flagella Stain", "Capsule Stain", "Spore Stain"], correct: 3 },
+            { q: "What structure does Penicillin specifically target to cause bacterial osmotic lysis?", a: ["70S Ribosomes", "DNA Polymerase", "Peptidoglycan cross-linking", "Plasma membrane"], correct: 2 },
+            { q: "What is the recommended treatment for a newborn with Group B Streptococcus (GBS) meningitis?", a: ["Antifungals", "Zidovudine", "Penicillin G + Vancomycin", "Metronidazole"], correct: 2 },
+
+            // LECTURE 3
+            { q: "According to the 'CHONPS' rule, which of the following is a macronutrient essential for ATP, DNA, and membranes?", a: ["Zinc", "Phosphorus", "Manganese", "Iron"], correct: 1 },
+            { q: "Most human pathogens are classified nutritionally as:", a: ["Photoautotrophs", "Chemoautotrophs", "Photoheterotrophs", "Chemoheterotrophs"], correct: 3 },
+            { q: "Bacteria that require strict, complex pre-formed growth factors (like X and V factors for Haemophilus) are called:", a: ["Prototrophs", "Fastidious (Auxotrophs)", "Halophiles", "Thermophiles"], correct: 1 },
+            { q: "Most human pathogens thrive at 35-37°C. What temperature class do they belong to?", a: ["Psychrophiles", "Mesophiles", "Thermophiles", "Hyperthermophiles"], correct: 1 },
+            { q: "Vibrio cholerae survives in the alkaline bile of the intestine. It is classified as an:", a: ["Acidophile", "Neutrophile", "Alkalophile", "Psychrotroph"], correct: 2 },
+            { q: "Which bacteria completely lack the enzymes Catalase and Superoxide Dismutase (SOD), making oxygen lethal to them?", a: ["Obligate aerobes", "Facultative anaerobes", "Microaerophiles", "Obligate anaerobes"], correct: 3 },
+            { q: "In the bacterial growth curve, during which phase is the population doubling rapidly and most vulnerable to antibiotics?", a: ["Lag Phase", "Log (Exponential) Phase", "Stationary Phase", "Death Phase"], correct: 1 },
+            { q: "MacConkey Agar allows lactose fermenters to grow differently colored than non-fermenters. What type of media is this?", a: ["Defined Media", "Enrichment Media", "Differential Media", "Transport Media"], correct: 2 },
+            { q: "On Blood Agar, Streptococcus pyogenes causes a complete clearing of the red blood cells. This is known as:", a: ["Alpha (α) hemolysis", "Beta (β) hemolysis", "Gamma (γ) hemolysis", "Delta (δ) hemolysis"], correct: 1 },
+            { q: "A diabetic foot ulcer often has a foul odor due to necrotic tissue lacking blood supply. What type of bacteria typically causes this smell?", a: ["Obligate aerobes", "Anaerobes", "Viruses", "Dimorphic fungi"], correct: 1 },
+            { q: "What antibiotic is specifically required to treat the anaerobic bacteria in a diabetic foot ulcer?", a: ["Penicillin", "Metronidazole", "Fluconazole", "Aspirin"], correct: 1 },
+            { q: "Which disease is caused by an atypical bacterium that requires cholesterol for growth, causing 'walking pneumonia'?", a: ["Mycoplasma pneumoniae", "Legionella pneumophila", "Neisseria gonorrhoeae", "Clostridium tetani"], correct: 0 },
+            { q: "Which bacterial growth measuring technique uses a Spectrophotometer to assess Optical Density (OD)?", a: ["Serial Dilution", "Membrane Filtration", "Turbidity", "Direct Microscopic Count"], correct: 2 },
+
+            // LECTURE 4
+            { q: "Which term refers to the population of microorganisms that permanently inhabit healthy human skin and mucous membranes?", a: ["Transient Flora", "Resident Flora (Normal Flora)", "Obligate Pathogens", "Vectors"], correct: 1 },
+            { q: "When does a human typically experience their FIRST major microbial exposure to establish normal flora?", a: ["In utero", "During passage through the birth canal", "When starting school", "During puberty"], correct: 1 },
+            { q: "Which of the following is considered a 'Sterile Site' in a healthy human?", a: ["Skin", "Mouth", "Gastrointestinal tract", "Cerebrospinal Fluid (CSF)"], correct: 3 },
+            { q: "What is a major benefit provided by E. coli as part of the normal gut flora?", a: ["Synthesizing Vitamin K", "Producing insulin", "Digesting proteins", "Synthesizing red blood cells"], correct: 0 },
+            { q: "What percentage of Healthcare-Associated Infections (HAIs) are 'Endogenous' (caused by the patient's own normal flora)?", a: ["10%", "40%", "60%", "99%"], correct: 2 },
+            { q: "Which of the following defines 'Sterilization'?", a: ["Reduction of microbes on inanimate objects", "Complete elimination of ALL microbial life, including spores", "Disinfection of living tissue", "Removal of visible dirt"], correct: 1 },
+            { q: "According to the Spaulding Classification, how should a 'Semi-critical' item (like an endoscope) be processed?", a: ["Sterilization", "High-level disinfection", "Low-level disinfection", "Soap and water only"], correct: 1 },
+            { q: "Which physical method of sterilization utilizes 121°C, 15 psi, for 15-20 minutes to kill spores?", a: ["Hot air oven", "Moist heat (Autoclave)", "Pasteurization", "Boiling"], correct: 1 },
+            { q: "For heat-sensitive liquids like vaccines and antibiotics, which sterilization method is used?", a: ["Autoclave", "Filtration (HEPA / 0.22 µm pores)", "Ionizing Radiation", "Dry Heat"], correct: 1 },
+            { q: "Why is 60-90% Alcohol considered a 'Disinfectant/Antiseptic' rather than a 'Sterilant'?", a: ["It kills spores too quickly", "It has no spore-killing ability and evaporates quickly", "It is highly corrosive to metals", "It only works on fungi"], correct: 1 },
+            { q: "Which chemical is highly toxic, requires activation, but provides high-level disinfection/sporicidal activity for endoscopes?", a: ["Chlorhexidine", "Hydrogen peroxide (3%)", "Glutaraldehyde (2%)", "Alcohol"], correct: 2 },
+            { q: "What is universally recognized as the single most important infection control measure in healthcare?", a: ["Wearing lead aprons", "Hand hygiene", "Using UV lights in waiting rooms", "Boiling all instruments"], correct: 1 }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+
+        const questionTracker = document.getElementById('question-tracker');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const nextBtn = document.getElementById('next-btn');
+        const progressBar = document.getElementById('progress-bar');
+        
+        const quizView = document.getElementById('question-view');
+        const resultsView = document.getElementById('results-view');
+        const finalScoreText = document.getElementById('final-score');
+        const feedbackText = document.getElementById('feedback-text');
+
+        function loadQuestion() {
+            const currentQ = quizData[currentQuestionIndex];
+            
+            // Update Headers & Progress
+            questionTracker.innerText = `Question ${currentQuestionIndex + 1} of ${quizData.length}`;
+            questionText.innerText = currentQ.q;
+            progressBar.style.width = `${((currentQuestionIndex + 1) / quizData.length) * 100}%`;
+            
+            // Clear previous options
+            optionsContainer.innerHTML = '';
+            nextBtn.disabled = true;
+
+            // Generate options
+            currentQ.a.forEach((optionText, index) => {
+                const btn = document.createElement('button');
+                btn.className = "option-btn text-left p-4 rounded-xl border-2 border-slate-200 hover:border-teal-500 hover:bg-teal-50 transition-all font-medium text-slate-700 w-full";
+                btn.innerText = optionText;
+                btn.onclick = () => selectOption(index, btn);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function selectOption(selectedIndex, btnElement) {
+            const correctIndex = quizData[currentQuestionIndex].correct;
+            const allOptionButtons = optionsContainer.children;
+
+            // Disable all buttons once an answer is selected
+            for (let i = 0; i < allOptionButtons.length; i++) {
+                allOptionButtons[i].disabled = true;
+                allOptionButtons[i].classList.remove('hover:border-teal-500', 'hover:bg-teal-50', 'cursor-pointer');
+            }
+
+            // Check if correct
+            if (selectedIndex === correctIndex) {
+                btnElement.classList.add('selected-correct');
+                score++;
+            } else {
+                btnElement.classList.add('selected-wrong');
+                // Highlight the actual correct answer
+                allOptionButtons[correctIndex].classList.add('selected-correct');
+            }
+
+            nextBtn.disabled = false;
+        }
+
+        function showResults() {
+            quizView.classList.add('hidden');
+            resultsView.classList.remove('hidden');
+            
+            finalScoreText.innerText = `${score} / ${quizData.length}`;
+            
+            let percentage = (score / quizData.length) * 100;
+            if (percentage === 100) {
+                feedbackText.innerText = "Flawless! A true display of a doctor's mark (بصمة طبيب).";
+            } else if (percentage >= 80) {
+                feedbackText.innerText = "Excellent work! Your clinical microbiology foundation is solid.";
+            } else if (percentage >= 60) {
+                feedbackText.innerText = "Good effort, but there is room for review on specific pathogens and procedures.";
+            } else {
+                feedbackText.innerText = "Keep studying! Review the lecture notes and try again to improve your score.";
+            }
+        }
+
+        nextBtn.addEventListener('click', () => {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < quizData.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        });
+
+        // Initialize first question
+        loadQuestion();
+    </script>
+</body>
+</html>
